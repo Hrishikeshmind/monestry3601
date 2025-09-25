@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Menu, X, Play, Sparkles, ChevronDown, Map, Camera, Archive, Calendar, Car, Smartphone, Info, MessageCircle } from "lucide-react";
+import { Menu, X, Play, Sparkles, ChevronDown, Map, Camera, Archive, Calendar, Car, Smartphone, Info, MessageCircle, Navigation } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
@@ -30,12 +30,14 @@ const Navbar = () => {
       ]
     },
     { name: "Digital Archives", href: "/archives", icon: Archive },
+    { name: "Map Navigation", href: "/map", icon: Navigation },
     { name: "Events & Festivals", href: "/events", icon: Calendar },
     { 
       name: "Travel & Services", 
       href: "/travel",
       icon: Car,
       submenu: [
+        { name: "AI Trip Planner", href: "/ai-trip-planner", icon: Sparkles },
         { name: "Transportation", href: "/travel#transport", icon: Car },
         { name: "Accommodation", href: "/travel#accommodation", icon: Info },
         { name: "Tourism Packages", href: "/travel#packages", icon: Sparkles }

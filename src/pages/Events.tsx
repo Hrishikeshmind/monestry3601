@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar as CalendarIcon, MapPin, Clock, Users, Camera, Heart } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Calendar } from "@/components/ui/calendar";
 import tashidingMonastery from "@/assets/tashiding-monastery.png";
 import sonamLhosarFestival from "@/assets/sonam-lhosar-festival.png";
 import losarFestival from "@/assets/losar-festival.png";
@@ -14,6 +15,7 @@ import losoongFestival from "@/assets/losoong-festival.png";
 
 const Events = () => {
   const [selectedEvent, setSelectedEvent] = useState<number | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 
   const calculateDaysToGo = (eventDate: string) => {
     const today = new Date();
@@ -196,6 +198,24 @@ const Events = () => {
   ];
 
   const upcomingEvents = events.filter(event => new Date(event.date) >= new Date());
+  
+  const eventDates = useMemo(() => {
+    return events.map((e) => new Date(e.date + "T00:00:00"));
+  }, [events]);
+
+  const eventsByISODate = useMemo(() => {
+    const map = new Map<string, typeof events>();
+    for (const e of events) {
+      const key = new Date(e.date + "T00:00:00").toISOString().slice(0,10);
+      const list = map.get(key) ?? [];
+      list.push(e);
+      map.set(key, list);
+    }
+    return map;
+  }, [events]);
+
+  const selectedISO = selectedDate ? new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate()).toISOString().slice(0,10) : undefined;
+  const eventsForSelectedDate = selectedISO ? (eventsByISODate.get(selectedISO) ?? []) : [];
   const featuredEvents = events.filter(event => event.featured);
 
   const getCategoryColor = (category: string) => {
@@ -226,6 +246,85 @@ const Events = () => {
             Join sacred celebrations, cultural festivals, and spiritual retreats at Sikkim's monasteries. 
             Experience ancient traditions and connect with the local Buddhist community.
           </p>
+        </div>
+      </section>
+
+      {/* Calendar View */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-12">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center">Events Calendar</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            <Card className="lg:col-span-2 p-2 sm:p-4">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+                showOutsideDays
+                modifiers={{ hasEvent: eventDates }}
+                modifiersClassNames={{ hasEvent: "relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1.5 after:h-1.5 after:rounded-full after:bg-primary" }}
+                className="rounded-2xl border w-full"
+              />
+            </Card>
+            <div className="space-y-3 sm:space-y-4">
+              <Card className="p-4 sm:p-6">
+                <CardHeader className="px-0 pt-0">
+                  <CardTitle className="text-base sm:text-lg">{selectedDate ? selectedDate.toLocaleDateString() : "Select a date"}</CardTitle>
+                  <CardDescription className="text-sm">Events happening on this day</CardDescription>
+                </CardHeader>
+                <CardContent className="px-0">
+                  {eventsForSelectedDate.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No events on this date.</p>
+                  ) : (
+                    <div className="space-y-2 sm:space-y-3">
+                      {eventsForSelectedDate.map((event) => (
+                        <Card key={event.id} className="border-muted/60">
+                          <CardHeader className="pb-2 p-3 sm:p-4">
+                            <div className="flex items-center justify-between flex-wrap gap-2">
+                              <Badge variant="secondary" className="text-xs">{event.category}</Badge>
+                              <span className="text-xs text-muted-foreground">{event.time}</span>
+                            </div>
+                            <CardTitle className="text-sm sm:text-base mt-2">{event.name}</CardTitle>
+                            <CardDescription className="flex items-center gap-1 text-xs">
+                              <MapPin className="h-3 w-3" />
+                              {event.monastery}
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="pt-0 p-3 sm:p-4">
+                            <p className="text-xs sm:text-sm text-muted-foreground mb-3 line-clamp-2">{event.description}</p>
+                            <div className="flex gap-2">
+                              <Button size="sm" className="flex-1 text-xs">
+                                {event.bookingRequired ? 'RSVP' : 'Add to Calendar'}
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-xs">Details</Button>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+              <Card className="p-4 sm:p-6">
+                <CardHeader className="px-0 pt-0">
+                  <CardTitle className="text-base sm:text-lg">Upcoming Highlights</CardTitle>
+                </CardHeader>
+                <CardContent className="px-0">
+                  <div className="space-y-2 sm:space-y-3">
+                    {featuredEvents.slice(0,3).map((event) => (
+                      <div key={event.id} className="flex items-start gap-2 sm:gap-3">
+                        <span className="text-xs sm:text-sm w-20 sm:w-24 text-muted-foreground flex-shrink-0">{new Date(event.date).toLocaleDateString()}</span>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs sm:text-sm font-medium truncate">{event.name}</p>
+                          <p className="text-xs text-muted-foreground truncate">{event.monastery}</p>
+                        </div>
+                        <Badge className={`${getCategoryColor(event.category)} text-xs flex-shrink-0`}>{event.category}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, MapPin, Clock, MessageCircle, Handshake, FileText, Users, Send, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { api } from "@/lib/api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -80,10 +81,32 @@ const Contact = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Handle form submission here
+    
+    try {
+      const response = await api.submitContact({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        category: formData.category,
+        message: formData.message
+      });
+
+      if (response.success) {
+        alert('Message sent successfully! We\'ll get back to you soon.');
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          category: "",
+          message: ""
+        });
+      }
+    } catch (error) {
+      console.error('Error submitting contact form:', error);
+      alert('Failed to send message. Please try again.');
+    }
   };
 
   return (

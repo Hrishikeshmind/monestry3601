@@ -9,6 +9,9 @@ import monasteryHero from "@/assets/monastery-hero.jpg";
 import Index from "./pages/Index";
 import ExploreMonasteries from "./pages/ExploreMonasteries";
 import DigitalArchives from "./pages/DigitalArchives";
+import MapNavigation from "./pages/MapNavigation";
+import MapplsMapNavigation from "./pages/MapplsMapNavigation";
+import AITripPlannerPage from "./pages/AITripPlanner";
 import Events from "./pages/Events";
 import TravelServices from "./pages/TravelServices";
 import AudioGuide from "./pages/AudioGuide";
@@ -74,8 +77,12 @@ const App = () => {
           <Route path="/" element={<Index />} />
           <Route path="/explore" element={<ExploreMonasteries />} />
           <Route path="/archives" element={<DigitalArchives />} />
+          <Route path="/map" element={<MapplsMapNavigation />} />
+          <Route path="/old-map" element={<MapNavigation />} />
+          <Route path="/mappls-map" element={<MapplsMapNavigation />} />
           <Route path="/events" element={<Events />} />
           <Route path="/travel" element={<TravelServices />} />
+          <Route path="/ai-trip-planner" element={<AITripPlannerPage />} />
           <Route path="/audio-guide" element={<AudioGuide />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

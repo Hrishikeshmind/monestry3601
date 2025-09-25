@@ -2,6 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* MapTiler Custom Styles */
+.monastery-marker {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.monastery-marker:hover {
+  transform: scale(1.1);
+}
+
+.marker-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marker-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.marker-label {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
 /* Cinematic Video Hero Design System - All colors MUST be HSL */
 
 @layer base {

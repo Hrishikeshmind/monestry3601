@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
+import { api } from "@/lib/api";
 
 const Feedback = () => {
   const [formData, setFormData] = useState({
@@ -30,21 +31,43 @@ const Feedback = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Feedback Submitted",
-      description: "Thank you for your valuable feedback. We'll review it and get back to you soon.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      category: "",
-      rating: "",
-      subject: "",
-      message: "",
-      improvements: ""
-    });
+    
+    try {
+      const response = await api.submitFeedback({
+        name: formData.name,
+        email: formData.email,
+        category: formData.category,
+        rating: formData.rating,
+        subject: formData.subject,
+        message: formData.message,
+        improvements: formData.improvements
+      });
+
+      if (response.success) {
+        toast({
+          title: "Feedback Submitted",
+          description: "Thank you for your valuable feedback. We'll review it and get back to you soon.",
+        });
+        setFormData({
+          name: "",
+          email: "",
+          category: "",
+          rating: "",
+          subject: "",
+          message: "",
+          improvements: ""
+        });
+      }
+    } catch (error) {
+      console.error('Error submitting feedback:', error);
+      toast({
+        title: "Error",
+        description: "Failed to submit feedback. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (

@@ -76,12 +76,7 @@ const Index = () => {
     }
   ];
 
-  const stats = [
-    { number: "200+", label: "Monasteries Covered" },
-    { number: "5,000+", label: "Digital Archives" },
-    { number: "50,000+", label: "Virtual Visitors" },
-    { number: "4.8/5", label: "User Rating" }
-  ];
+  
 
   const recentEvents = [
     {
@@ -216,30 +211,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Statistics Section */}
-      <section className="py-20 bg-primary/5">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-4">Our Impact</h2>
-            <p className="text-lg text-muted-foreground">
-              Preserving heritage and connecting communities worldwide
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-muted-foreground font-medium">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* Recent Events Section */}
       <section className="py-20">
