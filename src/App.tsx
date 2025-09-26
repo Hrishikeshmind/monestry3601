@@ -23,9 +23,16 @@ import Cookies from "./pages/Cookies";
 import FAQ from "./pages/FAQ";
 import Help from "./pages/Help";
 import Accessibility from "./pages/Accessibility";
+import WeatherAlerts from "./pages/WeatherAlerts";
 import Sitemap from "./pages/Sitemap";
 import Feedback from "./pages/Feedback";
 import NotFound from "./pages/NotFound";
+import Marketplace from "./pages/Marketplace";
+import Newsletter from "./pages/Newsletter";
+import FamousThoughts from "./pages/FamousThoughts";
+import TouristReviews from "./pages/TouristReviews";
+import TourPackages from "./pages/TourPackages";
+import Homestays from "./pages/Homestays";
 
 const queryClient = new QueryClient();
 
@@ -91,9 +98,16 @@ const App = () => {
           <Route path="/cookies" element={<Cookies />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/help" element={<Help />} />
+          <Route path="/weather" element={<WeatherAlerts />} />
           <Route path="/accessibility" element={<Accessibility />} />
           <Route path="/sitemap" element={<Sitemap />} />
           <Route path="/feedback" element={<Feedback />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/newsletter" element={<Newsletter />} />
+          <Route path="/thoughts" element={<FamousThoughts />} />
+          <Route path="/reviews" element={<TouristReviews />} />
+          <Route path="/packages" element={<TourPackages />} />
+          <Route path="/homestays" element={<Homestays />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

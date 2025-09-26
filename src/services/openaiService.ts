@@ -1,5 +1,5 @@
 // OpenAI Service for handling API calls
-import { getOpenAIConfig, OPENAI_CONFIG } from '@/config/openai';
+import { OPENAI_CONFIG } from '@/config/openai';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -32,32 +32,22 @@ export interface TripPlanResponse {
 }
 
 class OpenAIService {
-  private config = getOpenAIConfig();
 
   // Generic OpenAI API call
   private async makeAPICall(messages: ChatMessage[], maxTokens?: number): Promise<string> {
-    const response = await fetch(`${this.config.baseURL}/chat/completions`, {
+    const base = (import.meta as any).env.VITE_API_URL || 'http://localhost:5000/api';
+    const url = `${base}/ai/chat`;
+    const response = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${this.config.apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: this.config.model,
-        messages: messages,
-        max_tokens: maxTokens || this.config.maxTokens,
-        temperature: this.config.temperature,
-        stream: false
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages, maxTokens })
     });
-
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(`OpenAI API error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+      const text = await response.text();
+      throw new Error(`AI proxy error: ${response.status} ${text}`);
     }
-
     const data = await response.json();
-    return data.choices[0]?.message?.content || 'No response generated';
+    return data.content as string;
   }
 
   // Chat with the monastery assistant
@@ -84,85 +74,18 @@ class OpenAIService {
 
   // Generate trip plan
   async generateTripPlan(request: TripPlanRequest): Promise<TripPlanResponse> {
-    const prompt = `Create a detailed travel itinerary for Sikkim, India with the following requirements:
-    
-    Duration: ${request.duration}
-    Interests: ${request.interests.join(', ')}
-    Budget: ${request.budget}
-    Travel Style: ${request.travelStyle}
-    Special Requirements: ${request.specialRequirements || 'None'}
-    
-    Please provide a comprehensive itinerary that includes:
-    1. Day-by-day activities with specific monasteries and attractions
-    2. Realistic timings and travel durations
-    3. Cost estimates for each day
-    4. Practical tips and recommendations
-    5. Best times to visit each location
-    6. Transportation options between locations
-    
-    Focus on Sikkim's monasteries, cultural sites, and natural attractions. Include practical information about permits, weather, and local customs.
-    
-    Format your response as a JSON object with this structure:
-    {
-      "itinerary": [
-        {
-          "day": 1,
-          "title": "Day 1 Title",
-          "activities": ["Activity 1", "Activity 2"],
-          "duration": "8 hours",
-          "cost": "₹2000-3000",
-          "tips": ["Tip 1", "Tip 2"]
-        }
-      ],
-      "summary": {
-        "totalCost": "₹15000-25000",
-        "bestTimeToVisit": "March to May, September to November",
-        "essentialItems": ["Item 1", "Item 2"],
-        "importantNotes": ["Note 1", "Note 2"]
-      }
-    }`;
-
-    const messages: ChatMessage[] = [
-      {
-        role: 'system',
-        content: OPENAI_CONFIG.systemPrompts.tripPlanner
-      },
-      {
-        role: 'user',
-        content: prompt
-      }
-    ];
-
     try {
-      const response = await this.makeAPICall(messages, 3000);
-      
-      // Try to parse JSON response
-      try {
-        const jsonMatch = response.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          return JSON.parse(jsonMatch[0]);
-        }
-      } catch (parseError) {
-        console.warn('Failed to parse JSON response, returning formatted text');
+      const base = (import.meta as any).env.VITE_API_URL || 'http://localhost:5000/api';
+      const response = await fetch(`${base}/ai/trip-plan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request)
+      });
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`AI trip plan error: ${response.status} ${text}`);
       }
-
-      // Fallback: return formatted response
-      return {
-        itinerary: [{
-          day: 1,
-          title: "AI-Generated Itinerary",
-          activities: [response],
-          duration: "Full day",
-          cost: "Varies",
-          tips: ["Please review the detailed response above"]
-        }],
-        summary: {
-          totalCost: "Varies based on preferences",
-          bestTimeToVisit: "March to May, September to November",
-          essentialItems: ["Warm clothing", "Camera", "Comfortable shoes"],
-          importantNotes: ["Check weather conditions", "Book accommodations in advance"]
-        }
-      };
+      return await response.json();
     } catch (error) {
       console.error('Trip planning error:', error);
       throw new Error('Failed to generate trip plan. Please try again.');

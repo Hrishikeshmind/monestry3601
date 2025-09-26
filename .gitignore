@@ -24,6 +24,11 @@ src/config/secure-mappls.ts
 src/config/mappls.ts
 # Keep example files for setup
 !src/config/*.example.ts
+
+# Backend API Keys and Secrets
+backend/.env
+backend/config/database.js
+backend/logs/
 *.key
 *.pem
 *.p12

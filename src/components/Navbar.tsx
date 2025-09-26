@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Menu, X, Play, Sparkles, ChevronDown, Map, Camera, Archive, Calendar, Car, Smartphone, Info, MessageCircle, Navigation } from "lucide-react";
+import { Menu, X, Play, Sparkles, ChevronDown, Map, Camera, Archive, Calendar, Car, Smartphone, Info, MessageCircle, Navigation, Home } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
@@ -43,6 +43,13 @@ const Navbar = () => {
         { name: "Tourism Packages", href: "/travel#packages", icon: Sparkles }
       ]
     },
+    { name: "Weather & Alerts", href: "/weather", icon: Navigation },
+    { name: "Marketplace", href: "/marketplace", icon: Camera },
+    { name: "Newsletter", href: "/newsletter", icon: MessageCircle },
+    { name: "Famous Thoughts", href: "/thoughts", icon: Sparkles },
+    { name: "Reviews", href: "/reviews", icon: MessageCircle },
+    { name: "Packages", href: "/packages", icon: Sparkles },
+    { name: "Homestays", href: "/homestays", icon: Home },
     { name: "Audio Guide App", href: "/audio-guide", icon: Smartphone },
     { name: "About Us", href: "/about", icon: Info },
     { name: "Contact", href: "/contact", icon: MessageCircle },
@@ -52,7 +59,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 p-2 lg:p-4">
       {/* Glassmorphic Capsule Container */}
       <div
-        className={`mx-auto max-w-6xl transition-all duration-700 ease-out ${
+        className={`mx-auto max-w-[98vw] overflow-hidden transition-all duration-700 ease-out ${
           isScrolled
             ? "bg-background/10 backdrop-blur-2xl border border-white/10 shadow-2xl shadow-primary/5"
             : "bg-white/5 backdrop-blur-md border border-white/5 shadow-xl shadow-black/10"
@@ -71,15 +78,15 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden xl:block flex-1 max-w-2xl">
-            <div className="flex items-center justify-center space-x-1">
+          <div className="hidden xl:block flex-1 max-w-[90vw]">
+            <div className="flex items-center justify-center space-x-0.5 overflow-x-auto no-scrollbar px-1">
               {navItems.map((item) => {
                 if (item.submenu) {
                   return (
                     <DropdownMenu key={item.name}>
                       <DropdownMenuTrigger className="text-foreground/80 hover:text-foreground px-1 py-2 text-xs font-medium transition-all duration-300 hover:scale-105 relative group flex items-center gap-1 bg-transparent border-0 hover:bg-transparent focus:bg-transparent whitespace-nowrap">
                         {item.icon && <item.icon className="h-3 w-3" />}
-                        <span className="text-xs">{item.name.length > 12 ? item.name.split(' ')[0] + '...' : item.name}</span>
+                        <span className="text-xs whitespace-nowrap">{item.name}</span>
                         <ChevronDown className="h-2 w-2 transition-transform group-hover:rotate-180" />
                         <span className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary to-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                       </DropdownMenuTrigger>
@@ -104,7 +111,7 @@ const Navbar = () => {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className="text-foreground/80 hover:text-foreground px-1 py-2 text-xs font-medium transition-all duration-300 hover:scale-105 relative group flex items-center gap-1 whitespace-nowrap"
+                    className="text-foreground/80 hover:text-foreground px-1.5 py-2 text-xs font-medium transition-all duration-300 hover:scale-105 relative group flex items-center gap-1 whitespace-nowrap"
                   >
                     {item.icon && <item.icon className="h-3 w-3" />}
                     <span className="text-xs">{item.name.length > 8 ? item.name.split(' ')[0] : item.name}</span>
@@ -115,15 +122,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Desktop CTA Buttons */}
-          <div className="hidden xl:flex items-center space-x-1 flex-shrink-0">
-            <Button variant="heroSecondary" size="sm" className="group px-2 py-1.5 text-xs">
-              <Camera className="h-3 w-3" />
-            </Button>
-            <Button variant="hero" size="sm" className="group px-2 py-1.5 text-xs">
-              <Map className="h-3 w-3" />
-            </Button>
-          </div>
+          {/* Desktop CTA Buttons removed for cleaner, wider navbar */}
 
           {/* Mobile menu button */}
           <div className="xl:hidden flex-shrink-0">

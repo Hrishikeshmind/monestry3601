@@ -7,19 +7,17 @@ const AITripPlannerPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
+
       {/* Hero Section */}
       <section className="pt-24 pb-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-muted/20">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="bg-gradient-text bg-clip-text text-transparent">
-              AI-Powered
-            </span>
+            <span className="bg-gradient-text bg-clip-text text-transparent">AI-Powered</span>
             <br />
             <span className="text-foreground">Trip Planner</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Get personalized itineraries for your Sikkim adventure. Our AI creates detailed plans 
+            Get personalized itineraries for your Sikkim adventure. Our AI creates detailed plans
             based on your interests, budget, and travel style.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">

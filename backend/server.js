@@ -9,13 +9,14 @@ const db = require('./config/database');
 const logger = require('./utils/logger');
 
 // Import routes
-const authRoutes = require('./routes/auth');
+const authRoutes = require('./routes/auth').router;
 const monasteryRoutes = require('./routes/monasteries');
 const eventRoutes = require('./routes/events');
 const contactRoutes = require('./routes/contact');
 const feedbackRoutes = require('./routes/feedback');
 const chatRoutes = require('./routes/chat');
 const archiveRoutes = require('./routes/archives');
+const aiRoutes = require('./routes/ai');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -66,6 +67,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/feedback', feedbackRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/archives', archiveRoutes);
+app.use('/api/ai', aiRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {

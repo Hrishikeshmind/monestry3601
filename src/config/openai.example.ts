@@ -1,8 +1,8 @@
-// OpenAI Configuration Template
+// OpenAI Configuration Example
 // Copy this file to openai.ts and add your actual API key
 
 const OPENAI_CREDENTIALS = {
-  // Your OpenAI API Key - Get this from https://platform.openai.com/
+  // Your OpenAI API Key - Get this from https://platform.openai.com/api-keys
   apiKey: "YOUR_OPENAI_API_KEY_HERE",
   
   // API Configuration

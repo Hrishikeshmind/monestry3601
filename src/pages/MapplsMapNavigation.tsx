@@ -34,7 +34,6 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MapplsAuthDialog from "@/components/MapplsAuthDialog";
 import { MAPPLS_CONFIG, validateMapplsConfig, getMapplsCredentials } from "@/config/secure-mappls";
 
 interface Monastery {
@@ -73,6 +72,7 @@ const MapplsMapNavigation = () => {
   const [isRequestingLocation, setIsRequestingLocation] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [isFallbackMap, setIsFallbackMap] = useState(false);
   const [showAuthDialog, setShowAuthDialog] = useState(false);
   const { toast } = useToast();
 
@@ -193,15 +193,14 @@ const MapplsMapNavigation = () => {
       if (!mapRef.current) return;
 
       try {
-        // Check if API keys are configured
+        // Check if API key is configured (static key flow)
         if (!validateMapplsConfig()) {
           toast({
-            title: "Authentication Required",
-            description: "Please provide your Mappls authentication token to access the map.",
+            title: "Map Key Missing",
+            description: "Mappls API key is not configured.",
             variant: "destructive",
             duration: 5000,
           });
-          setShowAuthDialog(true);
           return;
         }
 
@@ -218,7 +217,6 @@ const MapplsMapNavigation = () => {
           mapType: mappls.MapType.MAP_INDIA,
           mapStyle: mappls.MapStyle.STANDARD,
           apiKey: credentials.apiKey,
-          authToken: credentials.authToken,
           mapId: credentials.mapId
         });
 
@@ -246,6 +244,8 @@ const MapplsMapNavigation = () => {
             variant: "destructive",
             duration: 5000,
           });
+          // Attempt fallback map if Mappls errors after init
+          initializeFallbackOsmMap();
         });
 
         // Add navigation controls
@@ -311,11 +311,64 @@ const MapplsMapNavigation = () => {
           variant: "destructive",
           duration: 5000,
         });
+        // Load fallback map when SDK import or init fails
+        initializeFallbackOsmMap();
       }
     };
 
     initializeMapplsMap();
   }, [toast]);
+
+  // Fallback: Initialize MapLibre with OpenStreetMap raster tiles
+  const initializeFallbackOsmMap = async () => {
+    try {
+      if (!mapRef.current) return;
+      const maplibregl = await import('maplibre-gl');
+      const mapInstance = new maplibregl.Map({
+        container: mapRef.current,
+        style: {
+          version: 8,
+          sources: {
+            osm: {
+              type: 'raster',
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              attribution: '© OpenStreetMap contributors'
+            }
+          },
+          layers: [
+            {
+              id: 'osm-tiles',
+              type: 'raster',
+              source: 'osm',
+              minzoom: 0,
+              maxzoom: 19
+            }
+          ]
+        },
+        center: MAPPLS_CONFIG.defaultCenter,
+        zoom: MAPPLS_CONFIG.defaultZoom,
+        attributionControl: true,
+        maxZoom: 18,
+        minZoom: 3
+      });
+
+      mapInstance.on('load', () => {
+        setIsFallbackMap(true);
+        setMapLoaded(true);
+        setMap(mapInstance as unknown as any);
+        toast({
+          title: "Using Fallback Map",
+          description: "Switched to OpenStreetMap tiles for compatibility.",
+          duration: 4000,
+        });
+      });
+
+      mapInstance.addControl(new maplibregl.NavigationControl(), 'top-right');
+    } catch (fallbackError) {
+      console.error('Failed to initialize fallback OSM map:', fallbackError);
+    }
+  };
 
   // Add monastery markers to the map
   const addMonasteryMarkers = (mapInstance: any) => {
@@ -740,20 +793,11 @@ const MapplsMapNavigation = () => {
                     <Button size="sm" variant="secondary" className="dark:bg-gray-700 dark:border-gray-600">
                       <Layers className="h-4 w-4" />
                     </Button>
-                    <Button 
-                      size="sm" 
-                      variant="secondary" 
-                      className="dark:bg-gray-700 dark:border-gray-600"
-                      onClick={() => setShowAuthDialog(true)}
-                      title="Configure Mappls Authentication"
-                    >
-                      <Key className="h-4 w-4" />
-                    </Button>
                   </div>
                   
                   {/* Map Style Indicator */}
                   <div className="absolute top-4 right-20 bg-white/90 backdrop-blur-sm rounded-lg px-2 py-1 text-xs font-medium dark:bg-gray-800/90 dark:text-white">
-                    Mappls Maps
+                    {isFallbackMap ? 'Fallback OSM' : 'Mappls Maps'}
                   </div>
 
                   {/* Route Info */}
@@ -937,12 +981,7 @@ const MapplsMapNavigation = () => {
         </DialogContent>
       </Dialog>
 
-      {/* Authentication Dialog */}
-      <MapplsAuthDialog
-        open={showAuthDialog}
-        onOpenChange={setShowAuthDialog}
-        onAuthSuccess={handleAuthSuccess}
-      />
+      {/* Authentication Dialog removed: using static API key */}
 
       <Footer />
       

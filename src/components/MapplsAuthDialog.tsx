@@ -53,10 +53,10 @@ const MapplsAuthDialog = ({ open, onOpenChange, onAuthSuccess }: MapplsAuthDialo
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Key className="h-5 w-5" />
-            Mappls Authentication
+            Mappls Key Config
           </DialogTitle>
           <DialogDescription>
-            Enter your Mappls authentication token to access the map features.
+            Static API key is pre-configured. No auth token is required.
           </DialogDescription>
         </DialogHeader>
         
@@ -66,14 +66,14 @@ const MapplsAuthDialog = ({ open, onOpenChange, onAuthSuccess }: MapplsAuthDialo
             <Input
               id="authToken"
               type="password"
-              placeholder="Enter your Mappls auth token"
+              placeholder="(Not required for static key)"
               value={authToken}
               onChange={(e) => setAuthToken(e.target.value)}
-              required
+              required={false}
               className="dark:bg-gray-700 dark:border-gray-600"
             />
             <p className="text-xs text-muted-foreground">
-              Get your auth token from the Mappls Developer Console
+              Using static key. Leave empty.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ const MapplsAuthDialog = ({ open, onOpenChange, onAuthSuccess }: MapplsAuthDialo
             </Button>
             <Button
               type="submit"
-              disabled={isLoading || !authToken.trim()}
+              disabled={isLoading}
               className="flex-1"
             >
               {isLoading ? (
