@@ -1,30 +1,33 @@
-# Monastery 360 - Digital Heritage Platform
+# 🏔️ Monastery 360 - Sikkim Digital Heritage Platform
 
-A comprehensive digital platform for exploring Sikkim's monasteries with AI-powered features, interactive maps, and immersive experiences.
+A comprehensive digital platform showcasing Sikkim's rich monastic heritage through interactive maps, AI-powered assistance, and immersive cultural experiences.
 
-## 🏔️ Features
+## 🌟 Features
 
-### 🗺️ Interactive Maps
-- **Mappls Maps Integration** - Detailed Indian mapping with Sikkim focus
-- **Monastery Markers** - 6 major Sikkim monasteries with detailed information
-- **Route Planning** - AI-powered navigation between locations
-- **Location Services** - Real-time user location and directions
+### 🗺️ Interactive Maps & Navigation
+- **Mappls Integration**: Real-time maps with monastery locations
+- **Route Planning**: AI-powered trip planning and navigation
+- **360° Views**: Immersive monastery exploration
+- **Cultural Sites**: Comprehensive database of heritage locations
 
-### 🤖 AI-Powered Features
-- **AI Chatbot** - Intelligent assistant for monastery and travel information
-- **AI Trip Planner** - Personalized itineraries based on user preferences
-- **Smart Recommendations** - Context-aware suggestions for visitors
+### 🤖 AI-Powered Assistance
+- **Smart Chatbot**: Instant answers about monasteries and culture
+- **Trip Planner**: Personalized itineraries based on preferences
+- **Cultural Guide**: Detailed information about traditions and history
+- **Multi-language Support**: English and local languages
 
 ### 🎨 Modern UI/UX
-- **Dark Theme** - Tailwind CSS compatible dark mode
-- **Responsive Design** - Works on desktop and mobile devices
-- **Interactive Components** - Modern React components with smooth animations
+- **Responsive Design**: Works on all devices
+- **Dark/Light Mode**: Adaptive theming
+- **Smooth Animations**: Cinematic user experience
+- **Accessibility**: WCAG compliant design
 
 ### 📱 Additional Features
-- **Digital Archives** - Cultural heritage preservation
-- **Virtual Tours** - 360° monastery experiences
-- **Events & Festivals** - Local cultural event information
-- **Travel Services** - Comprehensive travel planning tools
+- **Digital Archives**: Historical documents and photos
+- **Event Calendar**: Festival and cultural event listings
+- **Weather Alerts**: Real-time weather information
+- **Tourist Reviews**: Community-driven recommendations
+- **Marketplace**: Local handicrafts and souvenirs
 
 ## 🚀 Quick Start
 
@@ -37,8 +40,8 @@ A comprehensive digital platform for exploring Sikkim's monasteries with AI-powe
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Hrishikeshmind/monestery-.git
-   cd monestery-
+   git clone https://github.com/Hrishikeshmind/monestry3601.git
+   cd monestry3601
    ```
 
 2. **Install dependencies**
@@ -46,18 +49,14 @@ A comprehensive digital platform for exploring Sikkim's monasteries with AI-powe
    npm install
    ```
 
-3. **Configure API Keys**
-   
-   **For OpenAI (AI Features):**
+3. **Set up API keys** (See [API Setup Guide](./API_SETUP.md))
    ```bash
+   # Copy example files
    cp src/config/openai.example.ts src/config/openai.ts
-   # Edit src/config/openai.ts and add your OpenAI API key
-   ```
+   cp src/config/mappls.example.ts src/config/mappls.ts
+   cp src/config/secure-mappls.example.ts src/config/secure-mappls.ts
    
-   **For Mappls Maps:**
-   ```bash
-   cp src/config/mappls.example.ts src/config/secure-mappls.ts
-   # Edit src/config/secure-mappls.ts and add your Mappls credentials
+   # Add your API keys to the copied files
    ```
 
 4. **Start development server**
@@ -65,98 +64,81 @@ A comprehensive digital platform for exploring Sikkim's monasteries with AI-powe
    npm run dev
    ```
 
-5. **Open your browser**
+5. **Open in browser**
    ```
-   http://localhost:8081
+   http://localhost:8080
    ```
 
-## 🔧 Configuration
+## 🔧 Tech Stack
 
-### API Keys Required
+### Frontend
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Styling framework
+- **Radix UI** - Accessible components
+- **React Router** - Navigation
+- **React Query** - Data fetching
 
-1. **OpenAI API Key** (for AI features)
-   - Get from: https://platform.openai.com/
-   - Used for: Chatbot and Trip Planner
-   - Cost: ~$5-20/month for moderate usage
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** - Database (optional)
+- **JWT** - Authentication
 
-2. **Mappls API Key & Auth Token** (for maps)
-   - Get from: https://developer.mappls.com/
-   - Used for: Interactive maps and navigation
-   - Cost: Varies based on usage
-
-### Environment Setup
-
-Create the following files with your actual credentials:
-
-- `src/config/openai.ts` - OpenAI configuration
-- `src/config/secure-mappls.ts` - Mappls Maps configuration
+### APIs & Services
+- **OpenAI GPT-4** - AI chatbot and trip planning
+- **Mappls Maps** - Interactive mapping
+- **Vercel** - Deployment platform
 
 ## 📁 Project Structure
 
 ```
-src/
-├── components/          # Reusable UI components
-│   ├── ui/             # Shadcn/ui components
-│   ├── ChatBot.tsx     # AI Chatbot component
-│   ├── AITripPlanner.tsx # AI Trip Planner
-│   └── MapplsAuthDialog.tsx # Map authentication
-├── pages/              # Page components
-│   ├── Index.tsx       # Homepage
-│   ├── MapNavigation.tsx # Map page
-│   ├── MapplsMapNavigation.tsx # Mappls Maps
-│   └── AITripPlanner.tsx # Trip planning page
-├── config/             # Configuration files
-│   ├── openai.example.ts # OpenAI template
-│   └── mappls.example.ts # Mappls template
-├── services/           # API services
-│   └── openaiService.ts # OpenAI integration
-└── lib/                # Utility functions
-    └── utils.ts        # Common utilities
+monestry3601/
+├── src/
+│   ├── components/          # Reusable UI components
+│   ├── pages/              # Page components
+│   ├── config/             # API configurations
+│   ├── services/           # API services
+│   ├── hooks/              # Custom React hooks
+│   └── lib/                # Utility functions
+├── backend/                # Node.js backend
+├── public/                 # Static assets
+└── docs/                   # Documentation
 ```
 
-## 🎯 Key Pages
+## 🔐 API Keys Setup
 
-- **Homepage** (`/`) - Landing page with hero section
-- **Map Navigation** (`/map`) - Interactive Mappls Maps
-- **AI Trip Planner** (`/ai-trip-planner`) - AI-powered itinerary generation
-- **Explore Monasteries** (`/explore`) - Monastery listings and virtual tours
-- **Digital Archives** (`/archives`) - Cultural heritage content
-- **Events** (`/events`) - Local festivals and events
+This project requires API keys for full functionality:
 
-## 🤖 AI Features
+1. **OpenAI API Key** - For AI features
+2. **Mappls API Key** - For maps and navigation
 
-### Chatbot
-- **Access**: Available on all pages (floating button)
-- **Capabilities**: 
-  - Monastery information and history
-  - Travel advice and recommendations
-  - Cultural guidance and etiquette
-  - Real-time conversation with context
+See [API_SETUP.md](./API_SETUP.md) for detailed setup instructions.
 
-### Trip Planner
-- **Access**: `/ai-trip-planner` or Travel menu
-- **Features**:
-  - Personalized itineraries
-  - Budget-conscious planning
-  - Interest-based recommendations
-  - Detailed daily schedules
+## 🚀 Deployment
 
-## 🗺️ Map Features
+### Vercel (Recommended)
 
-### Mappls Maps Integration
-- **Indian mapping** with detailed Sikkim coverage
-- **Monastery markers** for 6 major locations
-- **Route calculation** between user location and destinations
-- **Multiple map styles** (streets, satellite, terrain)
-- **Location services** with permission handling
+1. **Connect to Vercel**
+   ```bash
+   npm install -g vercel
+   vercel login
+   vercel --prod
+   ```
 
-### Monastery Locations
-1. Rumtek Monastery (East Sikkim)
-2. Pemayangtse Monastery (West Sikkim)
-3. Tashiding Monastery (West Sikkim)
-4. Enchey Monastery (Gangtok)
-5. Phodong Monastery (North Sikkim)
-6. Lachung Monastery (North Sikkim)
+2. **Set environment variables** in Vercel dashboard:
+   - `OPENAI_API_KEY`
+   - `MAPPLS_API_KEY`
+
+### Manual Deployment
+
+1. **Build the project**
+   ```bash
+   npm run build
+   ```
+
+2. **Deploy the `dist` folder** to your hosting provider
 
 ## 🛠️ Development
 
@@ -167,95 +149,51 @@ npm run dev          # Start development server
 npm run build        # Build for production
 npm run preview      # Preview production build
 npm run lint         # Run ESLint
+npm run lint:css     # Run Stylelint
 ```
 
-### Tech Stack
+### Code Style
 
-- **Frontend**: React 18 + TypeScript
-- **Styling**: Tailwind CSS + Shadcn/ui
-- **Maps**: Mappls Maps SDK
-- **AI**: OpenAI GPT-4o-mini
-- **Build Tool**: Vite
-- **Package Manager**: npm
+- **ESLint** - JavaScript/TypeScript linting
+- **Stylelint** - CSS linting
+- **Prettier** - Code formatting
+- **TypeScript** - Type checking
 
-## 🔒 Security
+## 📚 Documentation
 
-### API Key Protection
-- Configuration files are gitignored
-- Template files provided for setup
-- No sensitive data in repository
-- Environment-based configuration
-
-### Best Practices
-- Input validation and sanitization
-- Error handling and user feedback
-- Rate limiting for API calls
-- Secure credential storage
-
-## 📊 Performance
-
-### Optimizations
-- **Code Splitting** - Lazy loading of components
-- **Image Optimization** - Optimized assets
-- **Caching** - API response caching
-- **Bundle Size** - Optimized build output
-
-### Monitoring
-- API usage tracking
-- Error logging
-- Performance metrics
-- User analytics
-
-## 🚀 Deployment
-
-### Production Build
-```bash
-npm run build
-```
-
-### Deployment Options
-- **Vercel** - Recommended for React apps
-- **Netlify** - Static site hosting
-- **AWS S3** - Static website hosting
-- **GitHub Pages** - Free hosting option
-
-### Environment Variables
-Set the following in your deployment platform:
-- `VITE_OPENAI_API_KEY` - Your OpenAI API key
-- `VITE_MAPPLS_API_KEY` - Your Mappls API key
-- `VITE_MAPPLS_AUTH_TOKEN` - Your Mappls auth token
+- [API Setup Guide](./API_SETUP.md)
+- [Deployment Guide](./DEPLOYMENT.md)
+- [AI Integration Guide](./AI_INTEGRATION_GUIDE.md)
+- [Mappls Setup Guide](./MAPPLS_SETUP.md)
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🆘 Support
-
-### Documentation
-- [AI Integration Guide](AI_INTEGRATION_GUIDE.md)
-- [Mappls Setup Guide](MAPPLS_SETUP.md)
-- [Deployment Guide](DEPLOYMENT.md)
-
-### Issues
-- GitHub Issues for bug reports
-- Feature requests welcome
-- Pull requests encouraged
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
-- **Sikkim Tourism** - For cultural information
-- **Mappls** - For mapping services
-- **OpenAI** - For AI capabilities
-- **Shadcn/ui** - For UI components
+- **Sikkim Tourism** - For cultural information and support
+- **Monastery Communities** - For sharing their heritage
+- **Open Source Community** - For amazing tools and libraries
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/Hrishikeshmind/monestry3601/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Hrishikeshmind/monestry3601/discussions)
+- **Email**: [Your Contact Email]
+
+## 🌟 Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Hrishikeshmind/monestry3601&type=Date)](https://star-history.com/#Hrishikeshmind/monestry3601&Date)
 
 ---
 
-**Monastery 360** - Preserving Sikkim's spiritual heritage through digital innovation 🏔️✨
+**Made with ❤️ for Sikkim's Cultural Heritage**
